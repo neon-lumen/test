@@ -4,24 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEØN · Lumen City</title>
-<meta name="claude:search" content="A fan website for the NEØN story bots set in Lumen City. Visitors log into a retro surveillance terminal, explore a night map of the city with glowing signals for each character file, open dossiers, and search everything from a terminal bar that stays at the bottom. Dark neon cyberpunk look in cyan and magenta.">
+<meta name="claude:search" content="A fan website for the NEØN story bots set in Lumen City. Visitors log into a retro surveillance terminal, explore a large night map of the city, and open story, character, location and relationship files that slide in over the map, while a terminal chat with the hacker NANO stays at the bottom. Dark neon cyberpunk look in cyan and magenta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a stolen city surveillance terminal at 3 a.m., quiet, cheeky, a little dangerous
-   IDEA: the site behaves like the LUMEN_CITY SURVEILLANCE NET: login, city map, dossiers, a command line
-   PICTURE: the night map of Lumen City with pulsing signals, one per character file
+   IDEA: the site behaves like the LUMEN_CITY SURVEILLANCE NET: login, a live city map, files that slide in over it, a command line
+   PICTURE: the night map of Lumen City filling the screen, with pulsing signals for each file
    COLOUR and TYPE: night black-blue, cyan and magenta from the NEØN mask, each file in its own colour; JetBrains Mono for the system, Space Grotesk for names
-   LAYOUT: login screen, then map left and dossier right, file grid below, terminal pinned to the bottom */
-:root{color-scheme:dark;--bg:#05050d;--p:#0b0b18;--p2:#070712;--ink:#e6e8f2;--dim:#8a8fa8;--line:#1f2a44;--cy:#00e5ff;--mg:#ff2bd6;--pk:#ffb3dc;--ok:#9be7c4;--warn:#ffc14d}
+   LAYOUT: header, menu band, map filling the middle, panels sliding in from the right over the map, NANO terminal pinned to the bottom */
+:root{color-scheme:dark;--bg:#05050d;--p:#0b0b18;--p2:#070712;--ink:#e6e8f2;--dim:#8a8fa8;--line:#1f2a44;--cy:#00e5ff;--mg:#ff2bd6;--pk:#ffb3dc;--ok:#9be7c4;--warn:#ffc14d;--term:178px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow:hidden}
 .m{font-family:"JetBrains Mono",ui-monospace,monospace}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
 @keyframes blink{50%{opacity:0}}
 .cur{display:inline-block;width:9px;height:17px;background:var(--cy);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 24px;border:1px solid var(--cy);border-radius:8px;background:rgba(0,229,255,.08);color:var(--cy);text-decoration:none;letter-spacing:2px;font:14px "JetBrains Mono",monospace;cursor:pointer;box-shadow:0 0 14px rgba(0,229,255,.25)}
+.btn:hover{background:rgba(0,229,255,.16)}
+.btn.off{border-color:var(--line);color:var(--dim);box-shadow:none;cursor:default;background:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,15 +35,14 @@ button{font:inherit;color:inherit}
 #login.gone{display:none}
 .box{position:relative;width:100%;max-width:760px;border:1px solid var(--cy);border-radius:12px;background:var(--p2);box-shadow:0 0 24px rgba(0,229,255,.25),0 0 48px rgba(255,43,214,.12)}
 .bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);letter-spacing:2px}
-#boot{padding:24px 26px 10px;font-size:14px;line-height:1.85;min-height:250px;max-height:52vh;overflow:hidden}
+#boot{padding:22px 26px 8px;font-size:14px;line-height:1.85;min-height:230px}
 #boot div{color:var(--dim)}#boot .ok{color:var(--ok)}
 .logo{text-align:center;font:700 clamp(36px,9vw,52px)/1.05 "JetBrains Mono",monospace;letter-spacing:12px;color:var(--cy);text-shadow:0 0 10px var(--cy),0 0 22px var(--mg)}
-.enter{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 24px 28px;opacity:0;transition:opacity .5s}
+.enter{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 24px 26px;opacity:0;transition:opacity .5s}
 .enter.on{opacity:1}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 28px;border:1px solid var(--cy);border-radius:8px;background:rgba(0,229,255,.08);color:var(--cy);text-decoration:none;letter-spacing:3px;font-size:15px;cursor:pointer;box-shadow:0 0 14px rgba(0,229,255,.3)}
-.btn:hover{background:rgba(0,229,255,.16)}
 .note{font-size:12px;color:var(--dim);text-align:center}
-.skip{position:absolute;top:8px;right:12px;background:none;border:0;color:var(--dim);font-size:12px;cursor:pointer;min-height:32px}
+.skip{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--dim);font-size:12px;cursor:pointer;min-height:32px}
+@media(max-width:600px){.btn{letter-spacing:1px;padding:0 16px}}
 </style>
 <div id="login" class="m" role="dialog" aria-label="Login">
   <div class="box">
@@ -50,123 +52,156 @@ button{font:inherit;color:inherit}
     <div class="enter" id="enter">
       <div class="logo">NEØN</div>
       <div class="note" style="letter-spacing:3px">STORY FILES FROM LUMEN CITY</div>
-      <button class="btn m" id="go">&gt; ENTER LUMEN CITY <span class="cur"></span></button>
+      <button class="btn" id="go">&gt; ENTER LUMEN CITY <span class="cur"></span></button>
       <div class="note">18+ stories · all characters are adults · this site itself stays safe for work</div>
     </div>
   </div>
 </div>
 
 <style>
-header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);background:rgba(7,7,18,.94);backdrop-filter:blur(6px)}
+.app{display:grid;grid-template-rows:auto auto 1fr;height:calc(100% - var(--term))}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px max(2vw,14px);border-bottom:1px solid var(--line);background:var(--p2)}
 .brand{font:700 22px "JetBrains Mono",monospace;letter-spacing:6px;color:var(--cy);text-shadow:0 0 8px var(--cy),0 0 16px var(--mg)}
-.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim);letter-spacing:1px}
-.stats b{color:var(--ok);font-weight:400}
-@media(max-width:600px){header{position:static}.stats{gap:10px;font-size:11px}.btn{letter-spacing:1px;padding:0 18px}}
+.sub{font:12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:2px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.stats b{font-weight:400;color:var(--ok)}
+nav{display:flex;align-items:center;gap:4px;padding:0 max(2vw,10px);border-bottom:1px solid var(--line);background:rgba(11,11,24,.96);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;min-height:46px;cursor:pointer;font:13px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--dim)}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--cy);border-bottom-color:var(--cy)}
+nav .sp{flex:1}
+nav .heart{color:var(--mg)}
+nav .heart[aria-current="true"]{border-bottom-color:var(--mg);color:var(--mg)}
+@media(max-width:700px){.sub,.stats{display:none}}
 </style>
-<header class="m">
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="brand">NEØN</span><span style="font-size:12px;color:var(--dim);letter-spacing:2px">LUMEN_CITY // SURVEILLANCE NET</span></div>
+<div class="app">
+<header>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="brand">NEØN</span><span class="sub">LUMEN_CITY // SURVEILLANCE NET</span></div>
   <div class="stats"><span>files online: <b id="sOn"></b></span><span>incoming: <b id="sIn" style="color:var(--warn)"></b></span><span>encrypted: <b id="sEnc" style="color:var(--mg)"></b></span><span style="color:var(--mg)">● LIVE</span></div>
 </header>
+<nav aria-label="Main">
+  <button data-p="story">STORY</button>
+  <button data-p="chars">CHARACTERS</button>
+  <button data-p="locs">LOCATIONS</button>
+  <button data-p="rels">RELATIONSHIPS</button>
+  <span class="sp"></span>
+  <button data-p="sub" class="heart">SUBSCRIBE &lt;3</button>
+</nav>
 
 <style>
-main{max-width:1320px;margin:0 auto;padding:22px max(3vw,16px) 220px}
-.top{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:22px;align-items:start}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
-.map{position:relative;width:100%;aspect-ratio:928/1152;border:1px solid var(--cy);border-radius:10px;overflow:hidden;box-shadow:0 0 18px rgba(0,229,255,.18);background:#0a1020}
-.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.78)}
-.dist{position:absolute;font:10px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--ink);background:rgba(5,5,13,.72);padding:2px 6px;border:1px solid var(--line);border-radius:3px;pointer-events:none;white-space:nowrap}
-.pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
-.pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid currentColor;animation:pulse 1.8s ease-out infinite}
-.pin.sel{width:24px;height:24px;margin:-12px 0 0 -12px}
-.pin.dim{opacity:.25}
+.stage{position:relative;overflow:hidden;background:#05050d}
+#mapwrap{position:absolute;inset:0;overflow:auto;cursor:grab;scrollbar-width:none;touch-action:pan-x pan-y}
+#mapwrap::-webkit-scrollbar{display:none}
+#mapwrap.drag{cursor:grabbing}
+#mapin{position:relative;width:max(100%,980px);aspect-ratio:928/1152}
+#mapin>img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.85) brightness(.75);user-select:none;-webkit-user-drag:none;pointer-events:none}
+.dist{position:absolute;font:11px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--ink);background:rgba(5,5,13,.75);padding:3px 8px;border:1px solid var(--line);border-radius:3px;pointer-events:none;white-space:nowrap}
+.pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
+.pin::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid currentColor;animation:pulse 1.8s ease-out infinite}
+.pin.hot{width:28px;height:28px;margin:-14px 0 0 -14px}
 @keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.1);opacity:0}}
-.maplbl{position:absolute;left:10px;bottom:10px;font:11px "JetBrains Mono",monospace;letter-spacing:1px;text-shadow:0 0 4px #000}
+.hint{position:absolute;left:14px;bottom:12px;z-index:2;font:11px "JetBrains Mono",monospace;letter-spacing:1px;color:var(--dim);background:rgba(5,5,13,.75);padding:4px 8px;border-radius:4px;pointer-events:none}
 </style>
-<main>
-<section class="top">
-  <div>
-    <div class="map" id="map">
-      <img src="img/map.jpg" alt="Lumen City at night, seen from above">
-      <div class="scan"></div>
-      <div class="maplbl">TAP A SIGNAL · OR SEARCH BELOW</div>
-    </div>
+<main class="stage" id="stage">
+  <div id="mapwrap" aria-label="Map of Lumen City, drag to explore">
+    <div id="mapin"><img src="img/map.jpg" alt="Lumen City at night, seen from above"><div class="scan"></div></div>
   </div>
+  <div class="hint">DRAG TO EXPLORE · TAP A SIGNAL</div>
 
 <style>
-.dos{border:1px solid var(--c,var(--cy));border-radius:12px;background:var(--p);padding:22px;box-shadow:0 0 16px rgba(255,43,214,.12)}
-.dos .k{font:12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:2px}
-.head{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.ph{flex:0 0 120px;height:120px;border-radius:12px;border:1px solid var(--c);overflow:hidden;background:#05050d;display:grid;place-items:center;font:700 44px "JetBrains Mono",monospace;color:var(--c)}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ph.lock img{filter:blur(10px) brightness(.6)}
-.nm{font:700 clamp(28px,4vw,40px)/1.05 "Space Grotesk",sans-serif;letter-spacing:4px;color:var(--c)}
-.tt{font-size:17px;margin-top:4px}
-.tg{font:12px "JetBrains Mono",monospace;color:var(--dim);margin-top:6px;letter-spacing:1px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin-top:16px;font:13px "JetBrains Mono",monospace}
-.facts span{color:var(--dim);display:block;font-size:11px;letter-spacing:1px}
-.blurb{margin:16px 0 0;max-width:62ch}
-.nano{margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font:13px/1.6 "JetBrains Mono",monospace}
-.nano b{color:var(--mg)}.nano i{font-style:normal;color:var(--pk)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.acts .btn{min-height:44px;padding:0 18px;font-size:13px;letter-spacing:2px}
-.acts .off{border-color:var(--line);color:var(--dim);box-shadow:none;cursor:default;background:none}
+#panel{position:absolute;inset:14px;z-index:5;display:flex;flex-direction:column;border:1px solid var(--cy);border-radius:14px;background:rgba(7,7,18,.88);backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(0,229,255,.18);transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+#panel.on{transform:none;visibility:visible}
+.ph-head{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--cy);background:none;color:var(--cy);font-size:20px;cursor:pointer}
+.x:hover{background:rgba(0,229,255,.12)}
+.ptitle{font:13px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--dim)}
+.ptitle b{color:var(--cy);font-weight:400}
+#pbody{flex:1;overflow-y:auto;padding:20px clamp(16px,3vw,32px) 28px}
+h2{font:700 clamp(26px,3.6vw,36px)/1.08 "Space Grotesk",sans-serif;margin:0 0 6px;letter-spacing:1px}
+.lead{color:var(--dim);margin:0 0 20px;max-width:65ch}
 </style>
-  <div>
-    <article class="dos" id="dos" aria-live="polite"></article>
-
-<style>
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
-.fc{text-align:left;min-height:64px;padding:9px 12px;border-radius:8px;background:var(--p);border:1px solid var(--line);cursor:pointer;transition:opacity .2s,border-color .2s}
-.fc small{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim)}
-.fc strong{font:700 15px "Space Grotesk",sans-serif;letter-spacing:2px;color:var(--c)}
-.fc.sel{border-color:var(--c)}.fc.fade{opacity:.22}
-</style>
-    <div class="files" id="files"></div>
-  </div>
-</section>
-
-<style>
-.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:20px;background:linear-gradient(135deg,rgba(0,229,255,.06),rgba(255,43,214,.06))}
-.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace;letter-spacing:2px;background:#05050d;border:2px solid var(--mg);box-shadow:0 0 12px var(--mg);color:var(--cy)}
-.about p{margin:6px 0 0;max-width:70ch}
-</style>
-<section class="about">
-  <div class="av" aria-hidden="true">NØ</div>
-  <div>
-    <div class="m" style="font-size:13px;color:var(--cy)">&gt; message from NEØN_</div>
-    <p>Hey, I'm NEON, Glad you found my quiet place, and welcome to a whole new world :) I create story driven stories. I love the Characters I created, so they will most likly appear several times. Please have a look at the pinned terminal Bot to check the story parts. And, at last - Share your stories! If I love them I do a continouation of them! - Cheers.</p>
-  </div>
-</section>
+  <section id="panel" aria-live="polite" aria-label="File">
+    <div class="ph-head"><button class="x" id="close" aria-label="Close">×</button><div class="ptitle m" id="ptitle"></div></div>
+    <div id="pbody"></div>
+  </section>
 </main>
+</div>
 
 <style>
-#term{position:fixed;left:0;right:0;bottom:0;z-index:20;border-top:1px solid var(--cy);background:rgba(7,7,18,.97);box-shadow:0 -8px 24px rgba(0,229,255,.12);padding:10px max(3vw,16px) 12px}
-#log{max-height:118px;overflow-y:auto;font:13px/1.7 "JetBrains Mono",monospace;padding-right:4px}
+/* panel content */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card strong{font-size:15px}}
+.card{position:relative;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--p);overflow:hidden;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--c);transform:translateY(-2px)}
+.card .pic{aspect-ratio:3/4;display:grid;place-items:center;background:#05050d;font:700 54px "JetBrains Mono",monospace;color:var(--c);border-bottom:1px solid var(--line)}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .tx{padding:10px 12px 12px}
+.card small{display:block;font:11px "JetBrains Mono",monospace;color:var(--dim)}
+.card strong{display:block;font:700 18px "Space Grotesk",sans-serif;letter-spacing:2px;color:var(--c)}
+.dos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}}
+.dos .big{aspect-ratio:3/4;border:1px solid var(--c);border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#05050d;font:700 80px "JetBrains Mono",monospace;color:var(--c);box-shadow:0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}
+.dos .big img{width:100%;height:100%;object-fit:cover;object-position:top}
+.k{font:12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:2px}
+.nm{font:700 clamp(32px,5vw,48px)/1.02 "Space Grotesk",sans-serif;letter-spacing:5px;color:var(--c);margin:8px 0 4px}
+.tg{font:12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:1px;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px;margin-top:18px;font:13px "JetBrains Mono",monospace}
+.facts span{color:var(--dim);display:block;font-size:11px;letter-spacing:1px}
+.nano{margin-top:16px;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font:13px/1.6 "JetBrains Mono",monospace}
+.nano b{color:var(--mg)}.nano i{font-style:normal;color:var(--pk)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.back{background:none;border:0;color:var(--cy);font:13px "JetBrains Mono",monospace;cursor:pointer;min-height:40px;padding:0;margin-bottom:12px}
+.tree{border-left:2px solid var(--line);margin-left:8px;padding-left:20px}
+.act{font:700 15px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--cy);margin:0 0 12px}
+.node{position:relative;display:flex;gap:14px;align-items:center;padding:10px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--p);cursor:pointer;width:100%;text-align:left}
+.node::before{content:"";position:absolute;left:-23px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.node.lock{cursor:default;opacity:.6}.node.lock::before{background:var(--line);box-shadow:none}
+.node .n{font:12px "JetBrains Mono",monospace;color:var(--dim);flex:none;width:72px}
+.node .t{flex:1}.node .t b{color:var(--c);letter-spacing:1px}
+.node .s{font:11px "JetBrains Mono",monospace;color:var(--c);flex:none}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .w{font:700 18px "Space Grotesk",sans-serif}
+.row .d{font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--p);margin-bottom:12px}
+.rel .a{font:700 17px "Space Grotesk",sans-serif;letter-spacing:2px}
+.rel .a:last-child{text-align:right}
+.rel .l{text-align:center;font:12px "JetBrains Mono",monospace;color:var(--dim)}
+.rel .l i{display:block;font-style:normal;color:var(--pk);margin-top:2px}
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:18px;background:linear-gradient(135deg,rgba(0,229,255,.06),rgba(255,43,214,.06))}
+.av{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace;background:#05050d;border:2px solid var(--mg);box-shadow:0 0 12px var(--mg);color:var(--cy)}
+</style>
+
+<style>
+#term{position:fixed;left:0;right:0;bottom:0;height:var(--term);z-index:20;display:flex;flex-direction:column;border-top:1px solid var(--cy);background:rgba(7,7,18,.98);box-shadow:0 -8px 24px rgba(0,229,255,.12);padding:8px max(2vw,14px) 10px}
+.thead{font:11px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:2px}
+.thead b{color:var(--mg)}
+#log{flex:1;overflow-y:auto;font:13px/1.65 "JetBrains Mono",monospace;padding:4px 4px 0 0}
 #log .u{color:var(--dim)}#log .n b{color:var(--mg)}#log .n span{color:var(--pk)}#log .s{color:var(--ok)}#log .e{color:#ff6b8b}
 #log .foot{font-size:11px;color:var(--dim);margin-left:2ch}#log .foot a{color:var(--dim)}#log .foot a:hover{color:var(--cy)}
-#sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-#sug button{border:1px solid var(--line);background:var(--p);border-radius:999px;padding:4px 12px;min-height:32px;font:12px "JetBrains Mono",monospace;cursor:pointer;color:var(--c,var(--ink))}
-#sug button:hover{border-color:var(--c,var(--cy))}
-.inp{display:flex;align-items:center;gap:10px;margin-top:8px;font:14px "JetBrains Mono",monospace}
+#sug{display:flex;gap:8px;flex-wrap:wrap;min-height:0}
+#sug button{border:1px solid var(--line);background:var(--p);border-radius:999px;padding:3px 12px;min-height:30px;font:12px "JetBrains Mono",monospace;cursor:pointer;color:var(--c,var(--ink));margin-top:4px}
+.inp{display:flex;align-items:center;gap:10px;font:14px "JetBrains Mono",monospace}
 .inp label{color:var(--mg);font-weight:700;white-space:nowrap}
-.inp input{flex:1;min-width:0;min-height:44px;background:transparent;border:0;outline:none;color:var(--ink);font:16px "JetBrains Mono",monospace}
+.inp input{flex:1;min-width:0;min-height:40px;background:transparent;border:0;outline:none;color:var(--ink);font:16px "JetBrains Mono",monospace}
 .inp input::placeholder{color:#4a5270}
-@media(max-width:600px){.inp label{font-size:12px}#log{max-height:96px}}
+@media(max-width:600px){:root{--term:160px}.inp label{font-size:12px}}
 </style>
-<section id="term" aria-label="Terminal search">
+<section id="term" aria-label="NANO chat">
+  <div class="thead">NANO CHAT · <b>nano@root</b> is listening</div>
   <div id="log" aria-live="polite"></div>
   <div id="sug"></div>
   <form class="inp" id="tf" autocomplete="off">
     <label for="q">guest@lumen_city:~$</label>
-    <input id="q" placeholder="search a name, district or tag … try: harbor, tsundere, help" spellcheck="false">
+    <input id="q" placeholder="search a name, place or tag … or type help" spellcheck="false">
     <span class="cur" aria-hidden="true"></span>
   </form>
 </section>
 
 <script>
 {
-/* ===== CONFIG: links you can fill in later ===== */
-const LINKS={patreon:"",subscribestar:"",terminal:""};
+/* ===== CONFIG: links to fill in later ===== */
+const LINKS={patreon:"",subscribestar:""};
 
 const F=[
  {id:"ruby",file:"file_001",name:"RUBY",mono:"R",img:"img/ruby.jpg",title:"Caught Red-Handed",tags:"thief · romance · mystery",status:"WANTED",c:"#ff4d6d",d:"Old District",place:"The Blue Ember",x:14,y:38,url:"",
@@ -188,82 +223,121 @@ const F=[
   blurb:"Signal detected in the Old District. A rooftop light that never goes out. More soon.",
   nano:"i know who it is. you don't. hihi *crunch*"},
  {id:"x7",file:"file_007",name:"▒▒▒▒",mono:"♥",img:"",lock:true,title:"Queen of Hearts",tags:"[ENCRYPTED] · event file",status:"UNLOCKS 24.12.",c:"#ff6fb5",d:"???",place:"[REDACTED]",url:"",
-  blurb:"A gala. A phone that films everything. A message that ends with /// null.",
-  nano:"nope. not telling. it's a surprise."},
+  blurb:"A gala. A phone that films everything. A message that ends with /// null.",nano:"nope. not telling. it's a surprise."},
  {id:"x8",file:"file_008",name:"▒▒▒▒",mono:"♣",img:"",lock:true,title:"Queen of Clubs",tags:"[ENCRYPTED] · event file",status:"UNLOCKS 31.12.",c:"#b388ff",d:"???",place:"[REDACTED]",url:"",
-  blurb:"The loudest party of the year. Bring glitter.",
-  nano:"bring glitter. that's all you get."}
+  blurb:"The loudest party of the year. Bring glitter.",nano:"bring glitter. that's all you get."}
 ];
-const D=[["CROWN DISTRICT",36,4],["SILVER HEIGHTS",66,3],["OLD DISTRICT",3,30],["NEON MILE",40,48],["HARBOR DISTRICT",64,52],["THE SPRAWL",4,74]];
+const D=[["CROWN DISTRICT",36,4],["SILVER HEIGHTS",64,3],["OLD DISTRICT",3,30],["NEON MILE",40,48],["HARBOR DISTRICT",62,52],["THE SPRAWL",4,74]];
+const L=[["The Blue Ember","Old District","Jazz bar with a corner booth nobody else sits in.","ruby"],["LCPD Headquarters","Crown District","One window is always lit. Guess whose.","sloane"],["Nightline Courier Depot","Harbor District","Motorbikes, packages and one parrot-shaped incident.","maddie"],["The Golden Hour","Silver Heights","Beach bar at the marina. The drinks are better than the service.","aurelia"],["Ward Clinic","Harbor District","Open at three in the morning. No questions.","selene"],["Valmont Gallery","Crown District","Private collection, heavy security, very rich owner.",""],["[REDACTED]","Old District","A rooftop light that never goes out.","iris"]];
+const R=[["ruby","the hunter and the ghost","two years. no face. no name.","sloane"],["aurelia","fake girlfriend, real trouble","the four queens are watching","x7"],["maddie","delivered one parrot","he still screams her name","maddie"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const byId=id=>F.find(f=>f.id===id);
+const pic=(f,cls)=>f.img?`<img src="${esc(f.img)}" alt="${esc(f.lock?'Encrypted file':f.name)}" loading="lazy">`:esc(f.mono);
 
 /* ===== login ===== */
-const bootLines=[
- ["> booting lumen_terminal …",""],["> connecting to LUMEN_CITY SURVEILLANCE NET … ","OK"],
- ["> loading city grid · 6 districts … ","OK"],["> bypassing firewall [████████░░] … ","done"],
- ["> decrypting public files … ","OK"],["> user: guest · clearance: LEVEL 1",""]];
-const boot=$("#boot"),enter=$("#enter");
+const bootLines=[["> booting lumen_terminal …",""],["> connecting to LUMEN_CITY SURVEILLANCE NET … ","OK"],["> loading city grid · 6 districts … ","OK"],["> bypassing firewall [████████░░] … ","done"],["> decrypting public files … ","OK"],["> user: guest · clearance: LEVEL 1",""]];
 let bi=0,bootT;
-function bootStep(){
-  if(bi>=bootLines.length){enter.classList.add("on");$("#go").focus();return}
-  const [a,b]=bootLines[bi++];const d=document.createElement("div");
-  d.innerHTML=esc(a)+(b?'<span class="ok">'+esc(b)+'</span>':"");boot.appendChild(d);
-  bootT=setTimeout(bootStep,420);
-}
-function openCity(){clearTimeout(bootT);$("#login").classList.add("gone");store.set("neon_seen","1");$("#q").focus({preventScroll:true})}
+function bootStep(){if(bi>=bootLines.length){$("#enter").classList.add("on");$("#go").focus();return}
+  const [a,b]=bootLines[bi++],d=document.createElement("div");d.innerHTML=esc(a)+(b?'<span class="ok">'+esc(b)+'</span>':"");$("#boot").appendChild(d);bootT=setTimeout(bootStep,420)}
+function openCity(){clearTimeout(bootT);$("#login").classList.add("gone");store.set("neon_seen","1");centerMap();$("#q").focus({preventScroll:true})}
 $("#go").addEventListener("click",openCity);
 document.addEventListener("keydown",e=>{if(!$("#login").classList.contains("gone")&&e.key==="Enter"){e.preventDefault();openCity()}});
 if(store.get("neon_seen")){const s=document.createElement("button");s.className="skip m";s.textContent="skip ›";s.onclick=openCity;$(".box").appendChild(s)}
 bootStep();
 
-/* ===== map, dossier, files ===== */
-const map=$("#map");
-map.insertAdjacentHTML("beforeend",D.map(d=>`<div class="dist" style="${d[1]>55?'right:3%':'left:'+d[1]+'%'};top:${d[2]}%">${d[0]}</div>`).join(""));
-map.insertAdjacentHTML("beforeend",F.filter(f=>f.x!=null).map(f=>`<button class="pin" data-id="${f.id}" aria-label="${esc(f.lock?f.file+' · '+f.title:f.name+' · '+f.place)}" style="left:${f.x}%;top:${f.y}%;background:${f.c};color:${f.c};box-shadow:0 0 12px ${f.c}"></button>`).join(""));
-$("#files").innerHTML=F.map(f=>`<button class="fc" data-id="${f.id}" style="--c:${f.lock?'#8a8fa8':f.c}"><small>${f.file}${f.lock?' 🔒':''}</small><strong>${esc(f.name)}</strong><small>${esc(f.title)}</small></button>`).join("");
-$("#sOn").textContent=F.filter(f=>!f.lock&&f.status!=="INCOMING").length;
+/* ===== stats ===== */
+$("#sOn").textContent=F.filter(f=>!f.lock&&!/INCOMING/.test(f.status)).length;
 $("#sIn").textContent=F.filter(f=>/INCOMING/.test(f.status)).length;
 $("#sEnc").textContent=F.filter(f=>f.lock&&!/INCOMING/.test(f.status)).length;
 
-let sel="ruby";
-function show(id){
-  sel=id;const f=F.find(x=>x.id===id);const dos=$("#dos");dos.style.setProperty("--c",f.c);
-  const pic=f.img?`<img src="${esc(f.img)}" referrerpolicy="no-referrer" alt="${esc(f.lock?'Encrypted file':f.name)}">`:esc(f.mono);
-  const open=f.url?`<a class="btn m" href="${esc(f.url)}" target="_blank" rel="noopener">&gt; OPEN FILE ON CRUSHON</a>`:`<span class="btn m off">${f.lock?'&gt; ACCESS DENIED':'&gt; LINK COMING SOON'}</span>`;
-  dos.innerHTML=`<div class="k">&gt; NEØN // ${f.file} · ${esc(f.d.toUpperCase())}</div>
-  <div class="head"><div class="ph${f.lock?' lock':''}">${pic}</div><div><div class="nm">${esc(f.name)}</div><div class="tt">// ${esc(f.title)}</div><div class="tg">${esc(f.tags.toUpperCase())}</div></div></div>
-  <div class="facts"><div><span>LOCATION</span>${esc(f.place)}</div><div><span>STATUS</span><span style="color:${f.c};font-size:13px">${esc(f.status)}</span></div></div>
-  <p class="blurb">${esc(f.blurb)}</p>
-  <div class="nano"><b>nano@root:~$</b> <i>${esc(f.nano)}</i></div>
-  <div class="acts">${open}</div>`;
-  const im=dos.querySelector(".ph img");
-  if(im)im.addEventListener("error",()=>{const ph=im.parentNode;ph.textContent=f.mono},{once:true});
-  document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("sel",p.dataset.id===id));
-  document.querySelectorAll(".fc").forEach(p=>p.classList.toggle("sel",p.dataset.id===id));
-}
-document.addEventListener("click",e=>{const b=e.target.closest(".pin,.fc,#sug button[data-id]");if(b){show(b.dataset.id);if(b.matches("#sug button")&&innerWidth<900)$("#dos").scrollIntoView({behavior:"smooth",block:"start"})}});
-show(sel);
+/* ===== map ===== */
+const mi=$("#mapin"),mw=$("#mapwrap");
+mi.insertAdjacentHTML("beforeend",D.map(d=>`<div class="dist" style="left:${d[1]}%;top:${d[2]}%">${d[0]}</div>`).join(""));
+mi.insertAdjacentHTML("beforeend",F.filter(f=>f.x!=null).map(f=>`<button class="pin" data-id="${f.id}" aria-label="${esc(f.lock?f.file+' · '+f.title:f.name+' · '+f.place)}" style="left:${f.x}%;top:${f.y}%;background:${f.c};color:${f.c};box-shadow:0 0 12px ${f.c}"></button>`).join(""));
+function centerMap(){mw.scrollTop=Math.max(0,mi.offsetHeight*.3-mw.clientHeight/2);mw.scrollLeft=Math.max(0,(mi.offsetWidth-mw.clientWidth)/2)}
+let dr=null,moved=false;
+mw.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dr={x:e.clientX,y:e.clientY,l:mw.scrollLeft,t:mw.scrollTop};moved=false});
+addEventListener("pointermove",e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;mw.classList.add("drag")}mw.scrollLeft=dr.l-dx;mw.scrollTop=dr.t-dy});
+addEventListener("pointerup",()=>{dr=null;mw.classList.remove("drag")});
+function focusPin(id){const p=mi.querySelector(`.pin[data-id="${id}"]`);if(!p)return;document.querySelectorAll(".pin").forEach(x=>x.classList.toggle("hot",x===p));
+  mw.scrollTo({left:p.offsetLeft-mw.clientWidth/2,top:p.offsetTop-mw.clientHeight/2,behavior:"smooth"})}
 
 /* ===== terminal ===== */
 const log=$("#log"),q=$("#q"),sug=$("#sug");
 function say(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight}
 const nano=t=>say("n",'<b>nano@root:~$</b> <span>'+esc(t)+'</span>');
-say("s","> LUMEN_CITY SURVEILLANCE NET · type a name, a district or a tag. try: harbor · tsundere · help");
+say("s","> LUMEN_CITY SURVEILLANCE NET · drag the map, open a file from the menu, or type here. try: harbor · tsundere · help");
+
+/* ===== panels ===== */
+const panel=$("#panel"),pbody=$("#pbody"),ptitle=$("#ptitle");
+const P={
+ story:{cmd:"open /story/act_01",line:"> decrypting story_tree.dat … OK",title:"STORY",html(){
+  return `<h2>Act 1 · The Woman in Red</h2><p class="lead">Every file is its own story. Play them in any order. Some of them are more connected than they look.</p>
+  <div class="tree">${F.map(f=>`<button class="node${f.lock?' lock':''}" data-open="${f.lock?'':f.id}" style="--c:${f.c}"><span class="n">${f.file}</span><span class="t"><b>${esc(f.name)}</b> · ${esc(f.title)}</span><span class="s">${esc(f.status)}</span></button>`).join("")}</div>`}},
+ chars:{cmd:"ls /citizens --watched",line:"> "+F.length+" profiles found",title:"CHARACTERS",html(){
+  return `<h2>Characters</h2><p class="lead">Everyone NANO keeps an eye on. Tap a file to open it.</p>
+  <div class="grid">${F.map(f=>`<button class="card" data-open="${f.id}" style="--c:${f.lock?'#8a8fa8':f.c}"><div class="pic">${pic(f)}</div><div class="tx"><small>${f.file}${f.lock?' 🔒':''}</small><strong>${esc(f.name)}</strong><small>${esc(f.title)}</small></div></button>`).join("")}</div>`}},
+ locs:{cmd:"scan /city/locations",line:"> "+L.length+" known locations",title:"LOCATIONS",html(){
+  return `<h2>Locations</h2><p class="lead">The places that matter in Lumen City. Tap one to find it on the map.</p>
+  ${L.map(l=>{const f=byId(l[3]);return `<div class="row"><div><div class="w" style="color:${f?f.c:'var(--ink)'}">${esc(l[0])}</div><div class="d">${esc(l[1].toUpperCase())} · ${esc(l[2])}</div></div>${f&&f.x!=null?`<button class="btn" data-pin="${f.id}">SHOW ON MAP</button>`:''}</div>`}).join("")}`}},
+ rels:{cmd:"trace /relationships",line:"> partial data · more links unlock with new files",title:"RELATIONSHIPS",html(){
+  return `<h2>Relationships</h2><p class="lead">Who is connected to whom. NANO only shows what is already public.</p>
+  ${R.map(r=>{const a=byId(r[0]),b=byId(r[3]);return `<div class="rel"><div class="a" style="color:${a.c}">${esc(a.name)}</div><div class="l">${esc(r[1])}<i>${esc(r[2])}</i></div><div class="a" style="color:${b.lock?'#8a8fa8':b.c}">${esc(b.id===a.id?'ADMIRAL FEATHERS':b.lock?'THE QUEENS':b.name)}</div></div>`}).join("")}`}},
+ sub:{cmd:"cat /neon/support.txt",line:"> thank you for being here ♥",title:"SUBSCRIBE <3",html(){
+  const l=[LINKS.patreon&&`<a class="btn" href="${esc(LINKS.patreon)}" target="_blank" rel="noopener">PATREON</a>`,LINKS.subscribestar&&`<a class="btn" href="${esc(LINKS.subscribestar)}" target="_blank" rel="noopener">SUBSCRIBESTAR</a>`].filter(Boolean);
+  return `<h2>Support NEØN</h2><p class="lead">Everything here is free to explore. If you like the stories and want more files, you can support the creator.</p>
+  <div class="acts">${l.length?l.join(""):'<span class="btn off">LINKS COMING SOON</span>'}</div>
+  <div class="about"><div class="av" aria-hidden="true">NØ</div><div><div class="m" style="font-size:13px;color:var(--cy)">&gt; message from NEØN_</div><p style="margin:6px 0 0;max-width:70ch">Hey, I'm NEON, Glad you found my quiet place, and welcome to a whole new world :) I create story driven stories. I love the Characters I created, so they will most likly appear several times. Please have a look at the pinned terminal Bot to check the story parts. And, at last - Share your stories! If I love them I do a continouation of them! - Cheers.</p></div></div>`}}
+};
+function dossier(f){
+  const open=f.url?`<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">&gt; OPEN FILE ON CRUSHON</a>`:`<span class="btn off">${f.lock?'&gt; ACCESS DENIED':'&gt; LINK COMING SOON'}</span>`;
+  return `<button class="back" data-p="chars">‹ all characters</button>
+  <div class="dos" style="--c:${f.c}"><div class="big">${pic(f)}</div><div>
+   <div class="k">&gt; NEØN // ${f.file} · ${esc(f.d.toUpperCase())}</div>
+   <div class="nm">${esc(f.name)}</div><div style="font-size:18px">// ${esc(f.title)}</div><div class="tg">${esc(f.tags.toUpperCase())}</div>
+   <div class="facts"><div><span>LOCATION</span>${esc(f.place)}</div><div><span>STATUS</span><span style="color:${f.c};font-size:13px">${esc(f.status)}</span></div></div>
+   <p style="margin:16px 0 0;max-width:62ch">${esc(f.blurb)}</p>
+   <div class="nano"><b>nano@root:~$</b> <i>${esc(f.nano)}</i></div>
+   <div class="acts">${open}${f.x!=null?`<button class="btn" data-pin="${f.id}">SHOW ON MAP</button>`:''}</div>
+  </div></div>`}
+let openT,cur=null;
+function setNav(k){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.p===k?"true":"false"))}
+function openPanel(k,id,quiet){
+  clearTimeout(openT);
+  const p=P[k],f=id&&byId(id);
+  if(!quiet){say("u","guest@lumen_city:~$ "+esc(f?"open /citizens/"+f.id+".id":p.cmd));say("s",esc(f?"> MATCH FOUND · "+f.file:p.line))}
+  openT=setTimeout(()=>{
+    pbody.innerHTML=f?dossier(f):p.html();pbody.scrollTop=0;
+    ptitle.innerHTML=f?`/citizens/<b>${esc(f.lock?f.file:f.name.toLowerCase())}</b>.id`:`/<b>${esc(p.title.toLowerCase())}</b>`;
+    panel.classList.add("on");cur=k;setNav(k);$("#close").focus({preventScroll:true});
+    if(f&&!quiet)nano(f.nano);
+  },quiet?0:380);
+}
+function closePanel(){panel.classList.remove("on");cur=null;setNav("")}
+$("#close").addEventListener("click",closePanel);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("on"))closePanel()});
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(!b)return;if(cur===b.dataset.p&&panel.classList.contains("on"))return closePanel();openPanel(b.dataset.p)});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o&&o.dataset.open){openPanel("chars",o.dataset.open);return}
+  const pn=e.target.closest("[data-pin]");if(pn){closePanel();focusPin(pn.dataset.pin);return}
+  const bk=e.target.closest(".back[data-p]");if(bk){openPanel(bk.dataset.p,null,true);return}
+  const pin=e.target.closest(".pin");if(pin){if(moved)return;const f=byId(pin.dataset.id);focusPin(f.id);openPanel("chars",f.lock?null:f.id);if(f.lock){nano(f.nano)}return}
+  const sb=e.target.closest("#sug button");if(sb){openPanel("chars",sb.dataset.id);q.value="";sug.innerHTML=""}
+});
+
+/* ===== search ===== */
 const hits=s=>F.filter(f=>[f.name,f.id,f.title,f.tags,f.d,f.place].join(" ").toLowerCase().includes(s));
 const counts={};
-function filter(s){
-  const h=s?hits(s).map(f=>f.id):F.map(f=>f.id);
-  document.querySelectorAll(".fc").forEach(b=>b.classList.toggle("fade",!h.includes(b.dataset.id)));
-  document.querySelectorAll(".pin").forEach(b=>b.classList.toggle("dim",!h.includes(b.dataset.id)));
-  sug.innerHTML=s?hits(s).slice(0,5).map(f=>`<button data-id="${f.id}" style="--c:${f.lock?'#8a8fa8':f.c}">${esc(f.lock?f.file+' · '+f.title:f.name)}</button>`).join(""):"";
-}
-q.addEventListener("input",()=>{filter(q.value.trim().toLowerCase());poke()});
+q.addEventListener("input",()=>{const s=q.value.trim().toLowerCase();
+  sug.innerHTML=s?hits(s).filter(f=>!f.lock).slice(0,5).map(f=>`<button data-id="${f.id}" style="--c:${f.c}">${esc(f.name)}</button>`).join(""):"";poke()});
+const cmds={story:"story",characters:"chars",chars:"chars",locations:"locs",location:"locs",relationships:"rels",subscribe:"sub",support:"sub"};
 $("#tf").addEventListener("submit",e=>{
-  e.preventDefault();const raw=q.value.trim();if(!raw)return;const s=raw.toLowerCase();
-  say("u","guest@lumen_city:~$ "+esc(raw));q.value="";filter("");
-  if(s==="help"){say("s","> commands: <name> · <district> · <tag> · whoami · neon · supporter · clear");say("u","> some commands are not listed. obviously.");return}
+  e.preventDefault();const raw=q.value.trim();if(!raw)return;const s=raw.toLowerCase();q.value="";sug.innerHTML="";
+  if(cmds[s]){openPanel(cmds[s]);return}
+  say("u","guest@lumen_city:~$ "+esc(raw));
+  if(s==="help"){say("s","> commands: story · characters · locations · relationships · subscribe · whoami · neon · clear");say("u","> or just type a name, place or tag. some commands are not listed. obviously.");return}
   if(s==="clear"){log.innerHTML="";return}
   if(s==="whoami"){nano("you're a guest. i'm root. that's the whole hierarchy (￣▽￣)");return}
   if(s==="neon"){say("s","> NEØN.profile · [ACCESS DENIED]");nano("nope. next question.");return}
@@ -272,20 +346,18 @@ $("#tf").addEventListener("submit",e=>{
   const m=hits(s);
   if(!m.length){say("e",'> no file found for "'+esc(raw)+'"');nano("typo? or a secret? (・_・;)");return}
   say("s","> "+m.length+" match"+(m.length>1?"es":"")+": "+m.map(f=>(f.lock?f.file:f.name)+" ("+f.d.toLowerCase()+")").join(" · "));
-  show(m[0].id);
-  counts[m[0].id]=(counts[m[0].id]||0)+1;
-  if(counts[m[0].id]===3&&!m[0].lock)nano("third time searching "+m[0].name.toLowerCase()+". you've got a crush. it's in the logs now.");
-  else if(m.length===1)nano(m[0].nano);
+  const f=m[0];counts[f.id]=(counts[f.id]||0)+1;
+  if(!f.lock){openPanel("chars",f.id,true);focusPin(f.id)}
+  if(counts[f.id]===3&&!f.lock)nano("third time searching "+f.name.toLowerCase()+". you've got a crush. it's in the logs now.");
+  else if(m.length===1)nano(f.nano);
 });
 
 /* idle + support line (once per visit, after 15 min) */
 let idleT;function poke(){clearTimeout(idleT);idleT=setTimeout(()=>nano("hello? you fell asleep? i can see your cursor blinking."),180000)}poke();
-setTimeout(()=>{
-  if(store.get("neon_sup"))return;
+setTimeout(()=>{if(store.get("neon_sup"))return;
   nano("15 minutes!! you're still here!! (◕‿◕) okay okay, hear me out. the guy who builds all this runs on coffee and bad decisions. support him and he makes more files. more files = more people to spy on. win win *crunch*");
   const l=[LINKS.patreon&&`<a href="${esc(LINKS.patreon)}" target="_blank" rel="noopener">patreon</a>`,LINKS.subscribestar&&`<a href="${esc(LINKS.subscribestar)}" target="_blank" rel="noopener">subscribestar</a>`].filter(Boolean);
-  if(l.length)say("foot","↳ "+l.join(" · "));
-},900000);
+  if(l.length)say("foot","↳ "+l.join(" · "));},900000);
 }
 </script>
 </body>
