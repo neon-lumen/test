@@ -99,6 +99,11 @@ nav .heart[aria-current="true"]{border-bottom-color:var(--mg);color:var(--mg)}
 
 #mapin>img{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.85) brightness(.75);user-select:none;-webkit-user-drag:none;pointer-events:none}
 .dist{position:absolute;font:11px "JetBrains Mono",monospace;letter-spacing:2px;color:var(--ink);background:rgba(5,5,13,.75);padding:3px 8px;border:1px solid var(--line);border-radius:3px;pointer-events:none;white-space:nowrap}
+#dsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dsvg .bz{fill:none;stroke-width:2;stroke-dasharray:6 6;opacity:.55}
+#dsvg .fog{fill:url(#fogp);stroke:#4a5578;stroke-width:2}
+.fogl{position:absolute;font:12px "JetBrains Mono",monospace;letter-spacing:3px;color:#8a8fa8;pointer-events:none;transform:translate(-50%,-50%);text-align:center;animation:fl 3s steps(2) infinite}
+@keyframes fl{50%{opacity:.45}}
 .pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0}
 .pin::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid currentColor;animation:pulse 1.8s ease-out infinite}
 .pin.hot{width:28px;height:28px;margin:-14px 0 0 -14px}
@@ -202,37 +207,15 @@ h2{font:700 clamp(26px,3.6vw,36px)/1.08 "Space Grotesk",sans-serif;margin:0 0 6p
 </section>
 
 <script>
-{
-/* ===== CONFIG: links to fill in later ===== */
-const LINKS={patreon:"",subscribestar:""};
-
-const F=[
- {id:"ruby",file:"file_001",name:"RUBY",mono:"R",img:"img/ruby.jpg",title:"Caught Red-Handed",tags:"thief · romance · mystery",status:"WANTED",c:"#ff4d6d",d:"Old District",place:"The Blue Ember",x:14,y:38,url:"",
-  blurb:"For two years a thief known only as \"The Woman in Red\" has robbed the richest people in Lumen City. Tonight you chased her onto a rooftop. She should be scared. Instead, she smiles.",
-  nano:"ohhh we don't have details about her! …oh wait. we do. hihi"},
- {id:"sloane",file:"file_002",name:"SLOANE",mono:"S",img:"img/sloane.jpg",title:"Wrong Turn",tags:"detective · noir · romance",status:"ON DUTY",c:"#3fa9ff",d:"Crown District",place:"LCPD Headquarters",x:40,y:14,url:"",
-  blurb:"Detective Sloane Mercer hunts the Woman in Red like nothing else matters. You took the wrong shortcut and walked straight into her stakeout.",
-  nano:"a cop? searching for a cop? on MY website? bold."},
- {id:"maddie",file:"file_003",name:"MADDIE",mono:"M",img:"img/maddie.jpg",title:"Handle with Care",tags:"courier · comedy · chaos",status:"ON THE ROAD",c:"#ff6fb5",d:"Harbor District",place:"Nightline Courier Depot",x:70,y:80,url:"",
-  blurb:"The loudest courier in the city, her motorbike Bertha, and one very rude parrot that has decided you are its favourite person.",
-  nano:"if you hear an engine, run. that's bertha."},
- {id:"aurelia",file:"file_004",name:"AURELIA",mono:"A",img:"",title:"Queen of Diamonds",tags:"bartender · tsundere · comedy",status:"ON SHIFT",c:"#ffc14d",d:"Silver Heights",place:"The Golden Hour",x:76,y:12,url:"",
-  blurb:"A student by day, a bartender by night, and tonight your fake girlfriend in front of the Four Queens. She hates this plan. She hates you. Probably.",
-  nano:"don't tell her i let you in. she'll pretend she doesn't care."},
- {id:"selene",file:"file_005",name:"SELENE",mono:"S",img:"",title:"No Questions Asked",tags:"thriller · kuudere · slow burn",status:"INCOMING",c:"#9be7c4",d:"Harbor District",place:"Ward Clinic",x:79,y:62,url:"",
-  blurb:"The only doctor in the harbor district who opens her door at three in the morning. No names, no questions, no police. Her regulars come at four.",
-  nano:"she's busy. she's always busy. bring coffee."},
- {id:"iris",file:"file_006",name:"▒▒▒▒",mono:"🔒",img:"",lock:true,title:"Original Copy",tags:"[ENCRYPTED]",status:"INCOMING · before 24.12.",c:"#f4f6ff",d:"Old District",place:"[REDACTED]",x:20,y:46,url:"",
-  blurb:"Signal detected in the Old District. A rooftop light that never goes out. More soon.",
-  nano:"i know who it is. you don't. hihi *crunch*"},
- {id:"x7",file:"file_007",name:"▒▒▒▒",mono:"♥",img:"",lock:true,title:"Queen of Hearts",tags:"[ENCRYPTED] · event file",status:"UNLOCKS 24.12.",c:"#ff6fb5",d:"???",place:"[REDACTED]",url:"",
-  blurb:"A gala. A phone that films everything. A message that ends with /// null.",nano:"nope. not telling. it's a surprise."},
- {id:"x8",file:"file_008",name:"▒▒▒▒",mono:"♣",img:"",lock:true,title:"Queen of Clubs",tags:"[ENCRYPTED] · event file",status:"UNLOCKS 31.12.",c:"#b388ff",d:"???",place:"[REDACTED]",url:"",
-  blurb:"The loudest party of the year. Bring glitter.",nano:"bring glitter. that's all you get."}
-];
-const D=[["CROWN DISTRICT",36,4],["SILVER HEIGHTS",64,3],["OLD DISTRICT",3,30],["NEON MILE",40,48],["HARBOR DISTRICT",62,52],["THE SPRAWL",4,74]];
-const L=[["The Blue Ember","Old District","Jazz bar with a corner booth nobody else sits in.","ruby"],["LCPD Headquarters","Crown District","One window is always lit. Guess whose.","sloane"],["Nightline Courier Depot","Harbor District","Motorbikes, packages and one parrot-shaped incident.","maddie"],["The Golden Hour","Silver Heights","Beach bar at the marina. The drinks are better than the service.","aurelia"],["Ward Clinic","Harbor District","Open at three in the morning. No questions.","selene"],["Valmont Gallery","Crown District","Private collection, heavy security, very rich owner.",""],["[REDACTED]","Old District","A rooftop light that never goes out.","iris"]];
-const R=[["ruby","the hunter and the ghost","two years. no face. no name.","sloane"],["aurelia","fake girlfriend, real trouble","the four queens are watching","x7"],["maddie","delivered one parrot","he still screams her name","maddie"]];
+(async()=>{
+/* ===== CONTENT: wird aus content.json geladen (erzeugt aus dem NEØN Archiv) ===== */
+let C;
+try{C=await fetch("content.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()})}
+catch(e){document.getElementById("boot").innerHTML='<div>&gt; connection lost · reload the page</div>';return}
+const LINKS=C.links;
+const F=C.chars.map(f=>({...f,mono:f.lock?"🔒":f.name[0]}));
+const L=C.locs;
+const R=C.rels;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -257,13 +240,20 @@ $("#sEnc").textContent=F.filter(f=>f.lock&&!/INCOMING/.test(f.status)).length;
 
 /* ===== map ===== */
 const mi=$("#mapin"),mw=$("#mapwrap");
-mi.insertAdjacentHTML("beforeend",D.map(d=>`<div class="dist" style="left:${d[1]}%;top:${d[2]}%">${d[0]}</div>`).join(""));
+{const W=C.map.w,H=C.map.h,pp=d=>d.pts.map(p=>p.join(",")).join(" ");
+ const bz=C.showDistricts?C.districts.filter(d=>d.type==="bezirk"):[],fg=C.showFog?C.districts.filter(d=>d.type==="nebel"):[];
+ mi.insertAdjacentHTML("beforeend",`<svg id="dsvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="fogp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(5,5,13,.82)"/><line x1="0" y1="0" x2="0" y2="8" stroke="rgba(120,130,170,.18)" stroke-width="3"/></pattern></defs>${bz.map(d=>`<polygon class="bz" points="${pp(d)}" stroke="${d.c}"/>`).join("")}${fg.map(d=>`<polygon class="fog" points="${pp(d)}"/>`).join("")}</svg>`);
+ mi.insertAdjacentHTML("beforeend",bz.map(d=>`<div class="dist" style="left:${d.lx}%;top:${d.ly}%;border-color:${d.c}">${esc(d.label.toUpperCase())}</div>`).join(""));
+ mi.insertAdjacentHTML("beforeend",fg.map(d=>{const xs=d.pts.map(p=>p[0]),ys=d.pts.map(p=>p[1]);return `<div class="fogl" style="left:${(Math.min(...xs)+Math.max(...xs))/2/W*100}%;top:${(Math.min(...ys)+Math.max(...ys))/2/H*100}%">[ SIGNAL LOST ]<br>${esc(d.label.toUpperCase())}</div>`}).join(""));}
 mi.insertAdjacentHTML("beforeend",F.filter(f=>f.x!=null).map(f=>`<button class="pin" data-id="${f.id}" aria-label="${esc(f.lock?f.file+' · '+f.title:f.name+' · '+f.place)}" style="left:${f.x}%;top:${f.y}%;background:${f.c};color:${f.c};box-shadow:0 0 12px ${f.c}"></button>`).join(""));
 function centerMap(){mw.scrollTop=Math.max(0,mi.offsetHeight*.3-mw.clientHeight/2);mw.scrollLeft=Math.max(0,(mi.offsetWidth-mw.clientWidth)/2)}
 let dr=null,moved=false;
 mw.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dr={x:e.clientX,y:e.clientY,l:mw.scrollLeft,t:mw.scrollTop};moved=false});
 addEventListener("pointermove",e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;mw.classList.add("drag")}mw.scrollLeft=dr.l-dx;mw.scrollTop=dr.t-dy});
 addEventListener("pointerup",()=>{dr=null;mw.classList.remove("drag")});
+mi.insertAdjacentHTML("beforeend",L.map((l,i)=>l.ch&&F.some(f=>f.id===l.ch&&f.x===l.x&&f.y===l.y)?"":`<button class="pin lp" data-lid="${i}" aria-label="${esc(l.name)}" style="left:${l.x}%;top:${l.y}%;background:${l.c};color:${l.c};box-shadow:0 0 12px ${l.c};width:14px;height:14px;margin:-7px 0 0 -7px"></button>`).join(""));
+function focusEl(p){document.querySelectorAll(".pin").forEach(x=>x.classList.toggle("hot",x===p));mw.scrollTo({left:p.offsetLeft-mw.clientWidth/2,top:p.offsetTop-mw.clientHeight/2,behavior:"smooth"})}
+function focusLoc(i){const l=L[i];const p=(l.ch&&mi.querySelector(`.pin[data-id="${l.ch}"]`))||mi.querySelector(`.pin[data-lid="${i}"]`);if(p){focusEl(p);nano(l.name.toLowerCase()+". "+l.text.toLowerCase())}}
 function focusPin(id){const p=mi.querySelector(`.pin[data-id="${id}"]`);if(!p)return;document.querySelectorAll(".pin").forEach(x=>x.classList.toggle("hot",x===p));
   mw.scrollTo({left:p.offsetLeft-mw.clientWidth/2,top:p.offsetTop-mw.clientHeight/2,behavior:"smooth"})}
 
@@ -277,22 +267,22 @@ say("s","> LUMEN_CITY SURVEILLANCE NET · drag the map, open a file from the men
 const panel=$("#panel"),pbody=$("#pbody"),ptitle=$("#ptitle");
 const P={
  story:{cmd:"open /story/act_01",line:"> decrypting story_tree.dat … OK",title:"STORY",html(){
-  return `<h2>Act 1 · The Woman in Red</h2><p class="lead">Every file is its own story. Play them in any order. Some of them are more connected than they look.</p>
+  return `<h2>${esc(C.story.title)}</h2><p class="lead">${esc(C.story.lead)}</p>
   <div class="tree">${F.map(f=>`<button class="node${f.lock?' lock':''}" data-open="${f.lock?'':f.id}" style="--c:${f.c}"><span class="n">${f.file}</span><span class="t"><b>${esc(f.name)}</b> · ${esc(f.title)}</span><span class="s">${esc(f.status)}</span></button>`).join("")}</div>`}},
  chars:{cmd:"ls /citizens --watched",line:"> "+F.length+" profiles found",title:"CHARACTERS",html(){
   return `<h2>Characters</h2><p class="lead">Everyone NANO keeps an eye on. Tap a file to open it.</p>
   <div class="grid">${F.map(f=>`<button class="card" data-open="${f.id}" style="--c:${f.lock?'#8a8fa8':f.c}"><div class="pic">${pic(f)}</div><div class="tx"><small>${f.file}${f.lock?' 🔒':''}</small><strong>${esc(f.name)}</strong><small>${esc(f.title)}</small></div></button>`).join("")}</div>`}},
  locs:{cmd:"scan /city/locations",line:"> "+L.length+" known locations",title:"LOCATIONS",html(){
   return `<h2>Locations</h2><p class="lead">The places that matter in Lumen City. Tap one to find it on the map.</p>
-  ${L.map(l=>{const f=byId(l[3]);return `<div class="row"><div><div class="w" style="color:${f?f.c:'var(--ink)'}">${esc(l[0])}</div><div class="d">${esc(l[1].toUpperCase())} · ${esc(l[2])}</div></div>${f&&f.x!=null?`<button class="btn" data-pin="${f.id}">SHOW ON MAP</button>`:''}</div>`}).join("")}`}},
+  ${L.map((l,i)=>`<div class="row"><div><div class="w" style="color:${l.c}">${esc(l.name)}</div><div class="d">${l.d?esc(l.d.toUpperCase())+" · ":""}${esc(l.text)}</div></div><button class="btn" data-loc="${i}">SHOW ON MAP</button></div>`).join("")}`}},
  rels:{cmd:"trace /relationships",line:"> partial data · more links unlock with new files",title:"RELATIONSHIPS",html(){
   return `<h2>Relationships</h2><p class="lead">Who is connected to whom. NANO only shows what is already public.</p>
-  ${R.map(r=>{const a=byId(r[0]),b=byId(r[3]);return `<div class="rel"><div class="a" style="color:${a.c}">${esc(a.name)}</div><div class="l">${esc(r[1])}<i>${esc(r[2])}</i></div><div class="a" style="color:${b.lock?'#8a8fa8':b.c}">${esc(b.id===a.id?'ADMIRAL FEATHERS':b.lock?'THE QUEENS':b.name)}</div></div>`}).join("")}`}},
+  ${R.map(r=>{const a=byId(r.a),b=r.b&&byId(r.b);if(!a)return"";return `<div class="rel"><div class="a" style="color:${a.c}">${esc(a.name)}</div><div class="l">${esc(r.line)}<i>${esc(r.sub)}</i></div><div class="a" style="color:${b?(b.lock?'#8a8fa8':b.c):'#8a8fa8'}">${esc(b?b.name:r.bName)}</div></div>`}).join("")}`}},
  sub:{cmd:"cat /neon/support.txt",line:"> thank you for being here ♥",title:"SUBSCRIBE <3",html(){
   const l=[LINKS.patreon&&`<a class="btn" href="${esc(LINKS.patreon)}" target="_blank" rel="noopener">PATREON</a>`,LINKS.subscribestar&&`<a class="btn" href="${esc(LINKS.subscribestar)}" target="_blank" rel="noopener">SUBSCRIBESTAR</a>`].filter(Boolean);
   return `<h2>Support NEØN</h2><p class="lead">Everything here is free to explore. If you like the stories and want more files, you can support the creator.</p>
   <div class="acts">${l.length?l.join(""):'<span class="btn off">LINKS COMING SOON</span>'}</div>
-  <div class="about"><div class="av" aria-hidden="true">NØ</div><div><div class="m" style="font-size:13px;color:var(--cy)">&gt; message from NEØN_</div><p style="margin:6px 0 0;max-width:70ch">Hey, I'm NEON, Glad you found my quiet place, and welcome to a whole new world :) I create story driven stories. I love the Characters I created, so they will most likly appear several times. Please have a look at the pinned terminal Bot to check the story parts. And, at last - Share your stories! If I love them I do a continouation of them! - Cheers.</p></div></div>`}}
+  <div class="about"><div class="av" aria-hidden="true">NØ</div><div><div class="m" style="font-size:13px;color:var(--cy)">&gt; message from NEØN_</div><p style="margin:6px 0 0;max-width:70ch">${esc(C.neon)}</p></div></div>`}}
 };
 function dossier(f){
   const open=f.url?`<a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">&gt; OPEN FILE ON CRUSHON</a>`:`<span class="btn off">${f.lock?'&gt; ACCESS DENIED':'&gt; LINK COMING SOON'}</span>`;
@@ -326,6 +316,8 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o&&o.dataset.open){openPanel("chars",o.dataset.open);return}
   const pn=e.target.closest("[data-pin]");if(pn){closePanel();focusPin(pn.dataset.pin);return}
   const bk=e.target.closest(".back[data-p]");if(bk){openPanel(bk.dataset.p,null,true);return}
+  const lb=e.target.closest("[data-loc]");if(lb){closePanel();focusLoc(+lb.dataset.loc);return}
+  const lpn=e.target.closest(".pin[data-lid]");if(lpn){if(moved)return;focusLoc(+lpn.dataset.lid);return}
   const pin=e.target.closest(".pin");if(pin){if(moved)return;const f=byId(pin.dataset.id);focusPin(f.id);openPanel("chars",f.lock?null:f.id);if(f.lock){nano(f.nano)}return}
   const sb=e.target.closest("#sug button");if(sb){openPanel("chars",sb.dataset.id);q.value="";sug.innerHTML=""}
 });
@@ -361,7 +353,7 @@ setTimeout(()=>{if(store.get("neon_sup"))return;
   nano("15 minutes!! you're still here!! (◕‿◕) okay okay, hear me out. the guy who builds all this runs on coffee and bad decisions. support him and he makes more files. more files = more people to spy on. win win *crunch*");
   const l=[LINKS.patreon&&`<a href="${esc(LINKS.patreon)}" target="_blank" rel="noopener">patreon</a>`,LINKS.subscribestar&&`<a href="${esc(LINKS.subscribestar)}" target="_blank" rel="noopener">subscribestar</a>`].filter(Boolean);
   if(l.length)say("foot","↳ "+l.join(" · "));},900000);
-}
+})();
 </script>
 </body>
 </html>

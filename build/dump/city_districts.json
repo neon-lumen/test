@@ -1,0 +1,7 @@
+[{"id":"crown","color":"#c9d4ff","label":"Crown District","pts":[[300,0],[598,0],[598,192],[300,192]],"type":"bezirk"},
+{"id":"fog_south","color":"#4a5578","label":"Sector not scanned","pts":[[0,575],[598,575],[598,1152],[0,1152]],"type":"nebel"},
+{"id":"harbor","color":"#ff6fb5","label":"Harbor District","pts":[[608,298],[898,306],[902,1148],[606,1148]],"type":"bezirk"},
+{"id":"neon","color":"#ff2bd6","label":"Neon Mile","pts":[[302,200],[598,200],[600,398],[300,398]],"type":"bezirk"},
+{"id":"old","color":"#3fa9ff","label":"Old District","pts":[[0,165],[292,190],[296,398],[0,398]],"type":"bezirk"},
+{"id":"silver","color":"#ffc14d","label":"Silver Heights","pts":[[606,0],[852,0],[860,100],[856,210],[846,282],[606,288]],"type":"bezirk"},
+{"id":"sprawl","color":"#9be7c4","label":"The Sprawl","pts":[[0,406],[294,406],[294,568],[0,568]],"type":"bezirk"}]

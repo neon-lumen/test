@@ -1,0 +1,427 @@
+{
+ "chars": [
+  {
+   "id": "ruby",
+   "file": "file_001",
+   "name": "RUBY",
+   "title": "Caught Red-Handed",
+   "tags": "thief · romance · mystery",
+   "status": "WANTED",
+   "c": "#ff4d6d",
+   "d": "Old District",
+   "place": "The Blue Ember",
+   "img": "img/ruby.jpg",
+   "lock": false,
+   "url": "",
+   "blurb": "For two years a thief known only as \"The Woman in Red\" has robbed the richest people in Lumen City. Tonight you chased her onto a rooftop. She should be scared. Instead, she smiles.",
+   "nano": "ohhh we don't have details about her! …oh wait. we do. hihi",
+   "x": 16.16,
+   "y": 26.04
+  },
+  {
+   "id": "sloane",
+   "file": "file_002",
+   "name": "SLOANE",
+   "title": "Wrong Turn",
+   "tags": "detective · noir · romance",
+   "status": "ON DUTY",
+   "c": "#3fa9ff",
+   "d": "Crown District",
+   "place": "LCPD Headquarters",
+   "img": "img/sloane.jpg",
+   "lock": false,
+   "url": "",
+   "blurb": "Detective Sloane Mercer hunts the Woman in Red like nothing else matters. You took the wrong shortcut and walked straight into her stakeout.",
+   "nano": "a cop? searching for a cop? on MY website? bold.",
+   "x": 47.41,
+   "y": 10.42
+  },
+  {
+   "id": "maddie",
+   "file": "file_003",
+   "name": "MADDIE",
+   "title": "Handle with Care",
+   "tags": "courier · comedy · chaos",
+   "status": "ON THE ROAD",
+   "c": "#ff6fb5",
+   "d": "Harbor District",
+   "place": "Nightline Courier Depot",
+   "img": "img/maddie.jpg",
+   "lock": false,
+   "url": "",
+   "blurb": "The loudest courier in the city, her motorbike Bertha, and one very rude parrot that has decided you are its favourite person.",
+   "nano": "if you hear an engine, run. that's bertha.",
+   "x": 75.43,
+   "y": 45.14
+  },
+  {
+   "id": "aurelia",
+   "file": "file_004",
+   "name": "AURELIA",
+   "title": "Queen of Diamonds",
+   "tags": "bartender · tsundere · comedy",
+   "status": "ON SHIFT",
+   "c": "#ffc14d",
+   "d": "Silver Heights",
+   "place": "The Golden Hour",
+   "img": "",
+   "lock": false,
+   "url": "",
+   "blurb": "A student by day, a bartender by night, and tonight your fake girlfriend in front of the Four Queens. She hates this plan. She hates you. Probably.",
+   "nano": "don't tell her i let you in. she'll pretend she doesn't care.",
+   "x": 89.44,
+   "y": 21.7
+  },
+  {
+   "id": "selene",
+   "file": "file_005",
+   "name": "SELENE",
+   "title": "No Questions Asked",
+   "tags": "thriller · kuudere · slow burn",
+   "status": "INCOMING",
+   "c": "#9be7c4",
+   "d": "Harbor District",
+   "place": "Ward Clinic",
+   "img": "",
+   "lock": false,
+   "url": "",
+   "blurb": "The only doctor in the harbor district who opens her door at three in the morning. No names, no questions, no police. Her regulars come at four.",
+   "nano": "she's busy. she's always busy. bring coffee.",
+   "x": 68.97,
+   "y": 38.19
+  },
+  {
+   "id": "iris",
+   "file": "file_006",
+   "name": "▒▒▒▒",
+   "title": "Original Copy",
+   "tags": "[ENCRYPTED]",
+   "status": "INCOMING · before 24.12.",
+   "c": "#f4f6ff",
+   "d": "Old District",
+   "place": "[REDACTED]",
+   "img": "",
+   "lock": true,
+   "url": "",
+   "blurb": "Signal detected in the Old District. A rooftop light that never goes out. More soon.",
+   "nano": "i know who it is. you don't. hihi *crunch*",
+   "x": null,
+   "y": null
+  },
+  {
+   "id": "x7",
+   "file": "file_007",
+   "name": "▒▒▒▒",
+   "title": "Queen of Hearts",
+   "tags": "[ENCRYPTED]",
+   "status": "UNLOCKS 24.12.",
+   "c": "#ff6fb5",
+   "d": "???",
+   "place": "[REDACTED]",
+   "img": "",
+   "lock": true,
+   "url": "",
+   "blurb": "A gala. A phone that films everything. A message that ends with /// null.",
+   "nano": "nope. not telling. it's a surprise.",
+   "x": null,
+   "y": null
+  },
+  {
+   "id": "x8",
+   "file": "file_008",
+   "name": "▒▒▒▒",
+   "title": "Queen of Clubs",
+   "tags": "[ENCRYPTED]",
+   "status": "UNLOCKS 31.12.",
+   "c": "#b388ff",
+   "d": "???",
+   "place": "[REDACTED]",
+   "img": "",
+   "lock": true,
+   "url": "",
+   "blurb": "The loudest party of the year. Bring glitter.",
+   "nano": "bring glitter. that's all you get.",
+   "x": null,
+   "y": null
+  }
+ ],
+ "locs": [
+  {
+   "name": "The Blue Ember",
+   "text": "Jazz bar with a corner booth nobody else sits in.",
+   "ch": "ruby",
+   "c": "#ff4d6d",
+   "x": 16.16,
+   "y": 26.04,
+   "d": "Old District"
+  },
+  {
+   "name": "LCPD Headquarters",
+   "text": "One window is always lit. Guess whose.",
+   "ch": "sloane",
+   "c": "#3fa9ff",
+   "x": 47.41,
+   "y": 10.42,
+   "d": "Crown District"
+  },
+  {
+   "name": "Nightline Courier Depot",
+   "text": "Motorbikes, packages and one parrot-shaped incident.",
+   "ch": "maddie",
+   "c": "#ff6fb5",
+   "x": 75.43,
+   "y": 45.14,
+   "d": "Harbor District"
+  },
+  {
+   "name": "The Golden Hour",
+   "text": "Beach bar at the marina. The drinks are better than the service.",
+   "ch": "aurelia",
+   "c": "#ffc14d",
+   "x": 89.44,
+   "y": 21.7,
+   "d": "Silver Heights"
+  },
+  {
+   "name": "Ward Clinic",
+   "text": "Open at three in the morning. No questions.",
+   "ch": "selene",
+   "c": "#9be7c4",
+   "x": 68.97,
+   "y": 38.19,
+   "d": "Harbor District"
+  },
+  {
+   "name": "Valmont Gallery",
+   "text": "Private collection, heavy security, very rich owner.",
+   "ch": "",
+   "c": "#c9d4ff",
+   "x": 39.87,
+   "y": 14.32,
+   "d": "Crown District"
+  }
+ ],
+ "rels": [
+  {
+   "a": "ruby",
+   "b": "sloane",
+   "bName": "",
+   "line": "the hunter and the ghost",
+   "sub": "two years. no face. no name."
+  },
+  {
+   "a": "aurelia",
+   "b": "",
+   "bName": "THE QUEENS",
+   "line": "fake girlfriend, real trouble",
+   "sub": "the four queens are watching"
+  },
+  {
+   "a": "maddie",
+   "b": "",
+   "bName": "ADMIRAL FEATHERS",
+   "line": "delivered one parrot",
+   "sub": "he still screams her name"
+  }
+ ],
+ "districts": [
+  {
+   "label": "Crown District",
+   "type": "bezirk",
+   "c": "#c9d4ff",
+   "pts": [
+    [
+     300,
+     0
+    ],
+    [
+     598,
+     0
+    ],
+    [
+     598,
+     192
+    ],
+    [
+     300,
+     192
+    ]
+   ],
+   "lx": 33.33,
+   "ly": 1.0
+  },
+  {
+   "label": "Sector not scanned",
+   "type": "nebel",
+   "c": "#4a5578",
+   "pts": [
+    [
+     0,
+     575
+    ],
+    [
+     598,
+     575
+    ],
+    [
+     598,
+     1152
+    ],
+    [
+     0,
+     1152
+    ]
+   ],
+   "lx": 1.0,
+   "ly": 50.91
+  },
+  {
+   "label": "Harbor District",
+   "type": "bezirk",
+   "c": "#ff6fb5",
+   "pts": [
+    [
+     608,
+     298
+    ],
+    [
+     898,
+     306
+    ],
+    [
+     902,
+     1148
+    ],
+    [
+     606,
+     1148
+    ]
+   ],
+   "lx": 66.3,
+   "ly": 26.87
+  },
+  {
+   "label": "Neon Mile",
+   "type": "bezirk",
+   "c": "#ff2bd6",
+   "pts": [
+    [
+     302,
+     200
+    ],
+    [
+     598,
+     200
+    ],
+    [
+     600,
+     398
+    ],
+    [
+     300,
+     398
+    ]
+   ],
+   "lx": 33.33,
+   "ly": 18.36
+  },
+  {
+   "label": "Old District",
+   "type": "bezirk",
+   "c": "#3fa9ff",
+   "pts": [
+    [
+     0,
+     165
+    ],
+    [
+     292,
+     190
+    ],
+    [
+     296,
+     398
+    ],
+    [
+     0,
+     398
+    ]
+   ],
+   "lx": 1.0,
+   "ly": 15.32
+  },
+  {
+   "label": "Silver Heights",
+   "type": "bezirk",
+   "c": "#ffc14d",
+   "pts": [
+    [
+     606,
+     0
+    ],
+    [
+     852,
+     0
+    ],
+    [
+     860,
+     100
+    ],
+    [
+     856,
+     210
+    ],
+    [
+     846,
+     282
+    ],
+    [
+     606,
+     288
+    ]
+   ],
+   "lx": 66.3,
+   "ly": 1.0
+  },
+  {
+   "label": "The Sprawl",
+   "type": "bezirk",
+   "c": "#9be7c4",
+   "pts": [
+    [
+     0,
+     406
+    ],
+    [
+     294,
+     406
+    ],
+    [
+     294,
+     568
+    ],
+    [
+     0,
+     568
+    ]
+   ],
+   "lx": 1.0,
+   "ly": 36.24
+  }
+ ],
+ "map": {
+  "w": 928,
+  "h": 1152
+ },
+ "story": {
+  "title": "Act 1 · The Woman in Red",
+  "lead": "Every file is its own story. Play them in any order. Some of them are more connected than they look."
+ },
+ "links": {
+  "patreon": "",
+  "subscribestar": ""
+ },
+ "neon": "Hey, I'm NEON, Glad you found my quiet place, and welcome to a whole new world :) I create story driven stories. I love the Characters I created, so they will most likly appear several times. Please have a look at the pinned terminal Bot to check the story parts. And, at last - Share your stories! If I love them I do a continouation of them! - Cheers.",
+ "showDistricts": true,
+ "showFog": true
+}

@@ -1,0 +1,12 @@
+[{"id":"p_ashworth","color":"#ffe8b0","kind":"npc","label":"Ashworth-Villa","x":720,"y":60},
+{"id":"p_beachbar","color":"#ffc14d","kind":"ort","label":"Strandbar","x":830,"y":250},
+{"id":"p_cam03","color":"#3fa9ff","kind":"cam","label":"CAM_03","x":90,"y":330},
+{"id":"p_cam14","color":"#ff6fb5","kind":"cam","label":"CAM_14","x":770,"y":640},
+{"id":"p_cam22","color":"#ffc14d","kind":"cam","label":"CAM_22","x":805,"y":215},
+{"id":"p_clinic","color":"#9be7c4","kind":"bot","label":"Selenes Klinik","x":640,"y":440},
+{"id":"p_ember","color":"#ff4d6d","kind":"bot","label":"Blue Ember","x":150,"y":300},
+{"id":"p_gallery","color":"#c9d4ff","kind":"ort","label":"Valmont Gallery","x":370,"y":165},
+{"id":"p_lcpd","color":"#3fa9ff","kind":"bot","label":"Lumen City PD","x":440,"y":120},
+{"id":"p_nano","color":"#ff2bd6","kind":"idee","label":"???","x":150,"y":500},
+{"id":"p_nightline","color":"#ff6fb5","kind":"bot","label":"Nightline","x":700,"y":520},
+{"id":"p_uni","color":"#ffc14d","kind":"ort","label":"Lumina University","x":660,"y":120}]
